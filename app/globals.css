@@ -1,6 +1,27 @@
 @import "tailwindcss";
 
 :root {
+  --color-maroon-950: #200712;
+  --color-maroon-900: #2c0a1c;
+  --color-maroon-800: #3a0e26;
+  --color-pink-100: #fbd6ea;
+  --color-pink-200: #f6c1dd;
+  --color-pink-glow: #ffd6ef;
+  --color-button-start: #6e1638;
+  --color-button-end: #c23f6b;
+  --color-hero-label: #caa0bf;
+  --color-card-purple: #e3d6ee;
+  --color-card-pink: #f6c9e0;
+  --color-card-red: #f5d2ce;
+  --color-roster-stroke: #37031e;
+  --color-roster-grad-top: #6c1240;
+  --color-roster-grad-bottom: #f98dc5;
+  --color-roster-toggle-active: #580731;
+  --color-roster-toggle-track: #e791b4;
+  --color-form-card: #f7f5f5;
+  --color-field-bg: #dcdcdc;
+  --color-field-focus: #cfcfcf;
+
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -8,19 +29,76 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-heading: var(--font-oswald);
+  --font-sans: var(--font-inter);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-heading), Impact, sans-serif;
+}
+
+/* ---------- Animated underline nav links ---------- */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- Metallic shine hover button ---------- */
+.shine-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shine-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 65%,
+    transparent 80%
+  );
+  transform: translateX(120%);
+  pointer-events: none;
+}
+
+.shine-btn:hover::before,
+.shine-btn:focus-visible::before {
+  transform: translateX(-120%);
+  transition: transform 0.85s ease;
+}
+
+.shine-btn:not(:hover)::before {
+  transition: none;
 }
