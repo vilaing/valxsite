@@ -30,22 +30,34 @@ const inputClass =
 
 export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [fileName, setFileName] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     setStatus("submitting");
 
+    const formData = new FormData(form);
+    const attachment = formData.get("attachment");
+    if (attachment instanceof File && attachment.size > 0) {
+      formData.delete("attachment");
+      formData.set(
+        "message",
+        `${formData.get("message")}\n\n[This person tried to attach a file named "${attachment.name}" — file uploads aren't supported yet, so please follow up with them directly to request it.]`
+      );
+    }
+
     try {
       const res = await fetch(FORMSPREE_URL, {
         method: "POST",
-        body: new FormData(form),
+        body: formData,
         headers: { Accept: "application/json" },
       });
 
       if (res.ok) {
         setStatus("success");
         form.reset();
+        setFileName(null);
       } else {
         setStatus("error");
       }
@@ -115,12 +127,25 @@ export default function ContactPage() {
 
             <div className="mt-6">
               <Label required={false}>ATTACHMENTS</Label>
-              <div className={`flex items-center justify-center ${inputClass}`}>
-                <label className="cursor-pointer rounded-full bg-white px-6 py-2 font-heading text-sm text-[var(--color-maroon-950)] shadow-sm">
+              <div className={`flex items-center justify-center gap-3 ${inputClass}`}>
+                <label className="cursor-pointer shrink-0 rounded-full bg-white px-6 py-2 font-heading text-sm text-[var(--color-maroon-950)] shadow-sm">
                   Select Attachment
-                  <input type="file" name="attachment" className="hidden" />
+                  <input
+                    type="file"
+                    name="attachment"
+                    className="hidden"
+                    onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
+                  />
                 </label>
+                <span className="truncate text-sm text-[var(--color-maroon-950)]/70">
+                  {fileName ?? "No file selected"}
+                </span>
               </div>
+              <p className="mt-2 text-sm text-[var(--color-maroon-950)]/50">
+                Note: Attachments not currently supported. Please email
+                valkyriesx.management@gmail.com directly for inquiries that
+                require attachments.
+              </p>
             </div>
 
             <button
