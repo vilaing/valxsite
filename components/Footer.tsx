@@ -9,14 +9,14 @@ const NAV_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="flex flex-wrap items-center justify-start gap-10 bg-[var(--color-maroon-950)] px-6 py-8 sm:px-10">
+    <footer className="flex flex-wrap items-center justify-start gap-10 bg-[var(--color-maroon-950)] px-6 py-6 sm:px-10">
       <Link href="/" className="flex shrink-0 items-center gap-3">
         <Image
-          src="/images/valxlogostroke.png"
+          src="/images/newvalxlogo.png"
           alt=""
-          width={112}
-          height={112}
-          className="h-16 w-16 object-contain sm:h-[89px] sm:w-[89px]"
+          width={1757}
+          height={1089}
+          className="h-[85px] w-[85px] object-contain sm:h-[118px] sm:w-[118px]"
         />
         <Image
           src="/images/valxlogotext.png"

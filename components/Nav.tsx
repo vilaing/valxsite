@@ -46,15 +46,15 @@ export default function Nav() {
       <Link
         href="/"
         aria-label="Valkyries X home"
-        className="absolute bottom-0 left-6 translate-y-4 sm:left-10 sm:translate-y-7"
+        className="absolute bottom-0 left-6 translate-y-6 sm:left-10 sm:translate-y-9"
       >
         <Image
-          src="/images/valxlogostroke.png"
+          src="/images/newvalxlogo.png"
           alt="Valkyries X"
-          width={112}
-          height={112}
+          width={1757}
+          height={1089}
           priority
-          className="h-16 w-16 object-contain sm:h-28 sm:w-28"
+          className="h-[86px] w-[86px] object-contain sm:h-36 sm:w-36"
         />
       </Link>
     </header>
